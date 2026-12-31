@@ -16,7 +16,7 @@ jobs:
           java-version: 21
       - name: Siapkan file
         run: |
-          unzip -o -j pointz-v2.zip
+          for z in point*.zip; do unzip -o -j "$z"; done
           mkdir -p www
           cp index.html icon.png www/
           npm install
