@@ -1,0 +1,30 @@
+name: Build POINT
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Siapkan file
+        run: |
+          unzip -o -j point.zip
+          mkdir -p www
+          cp index.html icon.png www/
+          npm install
+          npx cap add android
+          python3 pasang.py
+      - name: Build
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: POINT-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
